@@ -449,10 +449,10 @@
     .info-row { display: grid; grid-template-columns: 82px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
     .info-row strong { color: var(--brown); }
     .map-card {
-      min-height: 390px;
+      aspect-ratio: 3 / 2;
       overflow: hidden;
       position: relative;
-      background: #dfe7d9 url("images/location-map.png") center / cover no-repeat;
+      background: #dfe7d9 url("images/location-map.png") center / contain no-repeat;
       display: block;
       transition: 0.25s;
     }
