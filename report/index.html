@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 輔助山產店網站製作期末簡報：GitHub、VS Code、AI 協作流程、網站成果與學習心得。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://meronisk.github.io/daxueshan-shanchandian-site/report/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI 輔助網頁製作｜山產店專題簡報">
+  <meta property="og:description" content="分享山產店形象網站的 AI 協作流程、GitHub 與 VS Code 學習、網站成果及心得。">
+  <meta property="og:url" content="https://meronisk.github.io/daxueshan-shanchandian-site/report/">
+  <meta property="og:image" content="https://meronisk.github.io/daxueshan-shanchandian-site/images/shop-story.png">
+  <title>AI 輔助網頁製作｜山產店專題簡報</title>
+  <style>
+    :root {
+      --forest: #263f35;
+      --forest-soft: #3e5a4d;
+      --moss: #738675;
+      --paper: #f7f5ef;
+      --card: #fffefa;
+      --earth: #a67b5b;
+      --cinnamon: #c86d51;
+      --ink: #26332d;
+      --muted: #68756d;
+      --line: #e4ded2;
+      --shadow: 0 18px 48px rgba(38, 63, 53, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(166, 123, 91, 0.1), transparent 25rem),
+        var(--paper);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+
+    .topbar {
+      min-height: 64px;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid rgba(38, 63, 53, 0.1);
+      background: rgba(247, 245, 239, 0.92);
+    }
+    .brand {
+      color: var(--forest);
+      font-weight: 850;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .top-note { color: var(--muted); font-size: 13px; }
+    .print-button, .nav-button {
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--forest);
+      cursor: pointer;
+      transition: background 160ms ease, transform 160ms ease;
+      white-space: nowrap;
+    }
+    .print-button:hover, .nav-button:hover:not(:disabled) {
+      background: #e9eee8;
+      transform: translateY(-1px);
+    }
+    .nav-button:disabled { cursor: not-allowed; opacity: 0.45; }
+
+    .deck {
+      width: min(1240px, calc(100% - 48px));
+      margin: 22px auto 16px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .slide {
+      position: relative;
+      width: 100%;
+      height: min(720px, calc(100vh - 150px));
+      min-height: 560px;
+      padding: clamp(30px, 5vw, 66px);
+      display: none;
+      overflow: hidden;
+      border: 1px solid rgba(38, 63, 53, 0.08);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .slide.is-active { display: grid; }
+    .slide::after {
+      position: absolute;
+      right: -120px;
+      bottom: -180px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(115, 134, 117, 0.13);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .slide-content { position: relative; z-index: 1; width: 100%; }
+    .slide-heading {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .kicker {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--cinnamon);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 720px;
+      margin-bottom: 14px;
+      color: var(--forest);
+      font-size: clamp(36px, 5.4vw, 68px);
+      line-height: 1.18;
+      letter-spacing: 0.02em;
+    }
+    h2 {
+      margin-bottom: 0;
+      color: var(--forest);
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.28;
+    }
+    h3 { margin-bottom: 8px; color: var(--forest); font-size: 18px; }
+    .lead { max-width: 720px; margin-bottom: 0; color: var(--muted); font-size: 15px; }
+    .eyebrow {
+      margin-bottom: 15px;
+      color: #e7b08f;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #edf0e8;
+      color: var(--forest);
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card {
+      min-width: 0;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+    .card p, .card li { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+    .card ul { margin: 10px 0 0; padding-left: 19px; }
+    .card li + li { margin-top: 5px; }
+    .card-mark {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 12px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--forest);
+      color: white;
+      font-size: 13px;
+      font-weight: 850;
+    }
+    .highlight {
+      padding: 15px 18px;
+      border-left: 4px solid var(--cinnamon);
+      border-radius: 0 14px 14px 0;
+      background: #f3efe7;
+      color: var(--forest);
+      font-size: 13px;
+    }
+    .highlight strong { color: var(--cinnamon); }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .flow-item {
+      position: relative;
+      min-height: 128px;
+      padding: 17px 14px;
+      border-radius: 16px;
+      background: #edf0e8;
+      text-align: center;
+    }
+    .flow-item:not(:last-child)::after {
+      position: absolute;
+      top: 44%;
+      right: -12px;
+      z-index: 2;
+      color: var(--cinnamon);
+      content: "›";
+      font-size: 25px;
+      font-weight: 900;
+    }
+    .flow-item b { display: block; margin: 5px 0; color: var(--forest); }
+    .flow-item small { color: var(--muted); font-size: 11px; }
+    .command {
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #24352e;
+      color: #f6f3eb;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+    .command span { color: #c8d8c8; }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .list-card {
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: #edf0e8;
+    }
+    .list-card ul { margin: 11px 0 0; padding-left: 21px; color: var(--muted); }
+    .list-card li + li { margin-top: 8px; }
+    .list-card.warm { background: #f3ebe3; }
+    .spec-tree {
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: #24352e;
+      color: #f8f6ef;
+      font-size: 14px;
+    }
+    .spec-tree ul { margin: 7px 0 0; padding-left: 23px; }
+    .spec-tree li + li { margin-top: 5px; }
+    .spec-tree strong { color: #e7b08f; }
+    .browser-frame {
+      overflow: hidden;
+      border: 1px solid #d5d0c7;
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(38, 63, 53, 0.12);
+    }
+    .browser-bar {
+      height: 31px;
+      padding: 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #eeeae2;
+    }
+    .browser-dot { width: 8px; height: 8px; border-radius: 50%; background: #c9a38d; }
+    .browser-address {
+      margin-left: 8px;
+      padding: 2px 10px;
+      flex: 1;
+      border-radius: 999px;
+      background: #fffefa;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .browser-frame iframe {
+      width: 100%;
+      height: 390px;
+      display: block;
+      border: 0;
+      background: var(--paper);
+    }
+    .site-shot {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .site-shot-note { padding-top: 12px; }
+    .site-shot-note img {
+      width: 100%;
+      max-height: 145px;
+      margin-top: 10px;
+      border-radius: 14px;
+      background: #edf0e8;
+      object-fit: contain;
+    }
+    .site-shot-note p { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+    .quote {
+      padding: 23px 26px;
+      border-radius: 18px;
+      background: var(--forest);
+      color: #f8f6ef;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .quote small { display: block; margin-top: 8px; color: #c7d2c8; font-size: 12px; font-weight: 400; }
+    .references a { color: #805c3f; font-weight: 750; overflow-wrap: anywhere; }
+    .references li + li { margin-top: 10px; }
+    .cover {
+      grid-template-columns: 1.15fr 0.85fr;
+      padding: 0;
+      background: var(--forest);
+      color: white;
+    }
+    .cover::after { border-color: rgba(255,255,255,0.12); }
+    .cover-copy {
+      position: relative;
+      z-index: 1;
+      padding: clamp(32px, 5vw, 66px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .cover h1 { color: #fffdf6; }
+    .cover .subtitle { margin-bottom: 12px; color: #e4b491; font-size: 20px; font-weight: 750; }
+    .cover .description { max-width: 510px; margin-bottom: 24px; color: #d3ded5; }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      padding-top: 17px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      color: #f3f2ea;
+      font-size: 12px;
+    }
+    .cover-meta span { color: #aebeb2; }
+    .cover-image { position: relative; min-height: 100%; }
+    .cover-image img { width: 100%; height: 100%; object-fit: cover; }
+    .cover-image::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(38,63,53,0.5), transparent 56%);
+      content: "";
+    }
+    .controls {
+      width: min(1240px, calc(100% - 48px));
+      min-height: 62px;
+      margin: 0 auto 15px;
+      display: grid;
+      grid-template-columns: 1fr minmax(140px, 360px) 1fr;
+      align-items: center;
+      gap: 18px;
+    }
+    .control-group { display: flex; gap: 8px; }
+    .control-group:last-child { justify-content: end; }
+    .progress-wrap { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
+    .counter { min-width: 58px; color: var(--forest); font-size: 12px; font-weight: 850; text-align: center; }
+    .progress-track { height: 5px; overflow: hidden; border-radius: 99px; background: #e1ddd4; }
+    .progress-fill { width: 7.14%; height: 100%; border-radius: inherit; background: var(--cinnamon); transition: width 180ms ease; }
+    .key-hint { color: var(--muted); font-size: 11px; text-align: center; }
+
+    @media (max-width: 900px) {
+      .slide { min-height: 590px; height: auto; }
+      .cover { min-height: 620px; }
+      .cover-image { min-height: 280px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .flow-item:not(:last-child)::after { display: none; }
+      .browser-frame iframe { height: 330px; }
+    }
+    @media (max-width: 620px) {
+      .topbar { min-height: 58px; padding: 0 14px; gap: 8px; }
+      .brand { font-size: 13px; }
+      .top-note { display: none; }
+      .print-button { padding: 7px 10px; font-size: 12px; }
+      .deck { width: calc(100% - 20px); margin: 10px auto; align-items: stretch; }
+      .slide { min-height: calc(100vh - 150px); padding: 23px 19px; border-radius: 20px; }
+      .slide-heading { align-items: start; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+      .cards, .cards.two, .split, .site-shot { grid-template-columns: 1fr; }
+      .cards { gap: 10px; }
+      .card { padding: 16px; }
+      .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-item { min-height: 106px; padding: 13px 10px; }
+      .cover { grid-template-columns: 1fr; padding: 0; }
+      .cover-copy { padding: 25px 21px; }
+      .cover-image { min-height: 210px; order: -1; }
+      .cover-meta { gap: 6px 10px; }
+      .browser-frame iframe { height: 260px; }
+      .site-shot-note img { max-height: 110px; }
+      .controls { width: calc(100% - 20px); grid-template-columns: auto 1fr auto; gap: 8px; }
+      .control-group { gap: 5px; }
+      .nav-button { padding: 8px 10px; font-size: 12px; }
+      .key-hint { display: none; }
+      .progress-wrap { grid-template-columns: 1fr; gap: 5px; }
+      .counter { min-width: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+    @page { size: landscape; margin: 0; }
+    @media print {
+      html, body { width: 100%; min-height: 0; background: white; }
+      body { display: block; }
+      .topbar, .controls { display: none !important; }
+      .deck { width: 100%; margin: 0; display: block; }
+      .slide, .slide.is-active {
+        width: 100%;
+        height: 100vh;
+        min-height: 100vh;
+        margin: 0;
+        padding: 0.48in;
+        display: grid !important;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+      }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      .cover { padding: 0; }
+      .browser-frame iframe { height: 3.7in; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AI × WEB｜期末簡報</div>
+    <div class="top-note">使用 ← → 鍵或下方按鈕切換投影片</div>
+    <button class="print-button" type="button" onclick="window.print()">列印／存成 PDF</button>
+  </header>
+
+  <main class="deck" id="deck">
+    <section class="slide cover is-active" data-title="封面" aria-hidden="false">
+      <div class="cover-copy">
+        <p class="eyebrow">AI-assisted web design · Final presentation</p>
+        <h1>從需求開始，<br>完成一個網站</h1>
+        <p class="subtitle">AI 輔助製作「山產店」形象網站</p>
+        <p class="description">整理課程學習、AI 協作流程與網站成果，分享從規格、實作到測試的經驗。</p>
+        <div class="cover-meta">
+          <div><span>班級：</span>＿＿＿＿＿＿</div>
+          <div><span>學號：</span>＿＿＿＿＿＿</div>
+          <div><span>姓名：</span>＿＿＿＿＿＿</div>
+          <div><span>信箱：</span>＿＿＿＿＿＿</div>
+        </div>
+      </div>
+      <div class="cover-image"><img src="https://meronisk.github.io/daxueshan-shanchandian-site/images/shop-story.png" alt="山產店店面與周邊環境"></div>
+    </section>
+
+    <section class="slide" data-title="GitHub 基本功能" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">01 / GITHUB</span><h2>GitHub 有什麼基本功能與用途？</h2></div>
+          <p class="lead">把專案放在雲端管理，也讓修改過程可追蹤、可分享。</p>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="card-mark">01</span><h3>儲存專案</h3><p>以 Repository（儲存庫）集中保存 HTML、CSS、JavaScript、圖片與文件。</p></article>
+          <article class="card"><span class="card-mark">02</span><h3>追蹤版本</h3><p>透過 Commit 留下修改紀錄，能查看變更內容、比較版本並在需要時回復。</p></article>
+          <article class="card"><span class="card-mark">03</span><h3>協作與分享</h3><p>多人可共同維護程式碼，也能用 Issues、Pull Requests 討論問題與審查修改。</p></article>
+        </div>
+        <div class="highlight" style="margin-top:18px"><strong>本專題：</strong>WebSpec 儲存規格與報告，WebPage 儲存網站；GitHub Pages 可將靜態網站發布成網址。</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="版本控制操作" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">02 / VERSION CONTROL</span><h2>GitHub 的版本控制如何操作？</h2></div>
+          <p class="lead">在本機編輯，再將清楚命名的版本紀錄同步到遠端儲存庫。</p>
+        </div>
+        <div class="flow">
+          <div class="flow-item"><small>本機修改</small><b>Working tree</b><small>編輯檔案、預覽結果</small></div>
+          <div class="flow-item"><small>選擇變更</small><b>Stage</b><small><code>git add</code></small></div>
+          <div class="flow-item"><small>建立紀錄</small><b>Commit</b><small><code>git commit</code></small></div>
+          <div class="flow-item"><small>同步遠端</small><b>Push</b><small><code>git push</code></small></div>
+          <div class="flow-item"><small>檢查與協作</small><b>GitHub</b><small>查看歷史、分享專案</small></div>
+        </div>
+        <div class="split" style="margin-top:20px">
+          <div class="command"><span># 查看變更</span><br>git status<br><span># 提交並推送</span><br>git add .<br>git commit -m "更新網站內容"<br>git push</div>
+          <div class="list-card"><h3>操作原則</h3><ul><li>先確認變更檔案，避免把無關內容一起提交。</li><li>每次 Commit 描述一項清楚的修改。</li><li>多人協作前先同步最新內容，降低衝突。</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="GitHub Pages 發布" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">03 / GITHUB PAGES</span><h2>GitHub 如何做到獨立網址發布？</h2></div>
+          <p class="lead">GitHub Pages 可託管靜態網站，不需要自行架設伺服器。</p>
+        </div>
+        <div class="flow">
+          <div class="flow-item"><small>準備首頁</small><b>index.html</b><small>及圖片、樣式檔</small></div>
+          <div class="flow-item"><small>推送網站</small><b>Repository</b><small>確認檔案已上傳</small></div>
+          <div class="flow-item"><small>開啟設定</small><b>Settings</b><small>選 Pages</small></div>
+          <div class="flow-item"><small>選擇來源</small><b>main / root</b><small>儲存發布設定</small></div>
+          <div class="flow-item"><small>取得連結</small><b>HTTPS 網址</b><small>等待部署完成再測試</small></div>
+        </div>
+        <div class="split" style="margin-top:20px">
+          <div class="list-card"><h3>發布前檢查</h3><ul><li>首頁檔名及所有相對路徑正確。</li><li>Repository 權限與 Pages 來源設定符合需求。</li><li>開啟發布網址，測試圖片、連結與手機版。</li></ul></div>
+          <div class="list-card warm"><h3>發布狀態</h3><p>山產店網站已透過 GitHub Pages 公開；本簡報也會放在同一網站的 report/ 目錄。</p><p style="margin:10px 0 0;font-size:13px">簡報網址：<a href="https://meronisk.github.io/daxueshan-shanchandian-site/report/">https://meronisk.github.io/daxueshan-shanchandian-site/report/</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="VS Code 擴充元件" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">04 / VS CODE</span><h2>VS Code 擴充元件有哪些？作用為何？</h2></div>
+          <p class="lead">擴充元件可補足預覽、格式整理與 GitHub 協作等工作。</p>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="card-mark">01</span><h3>Live Server</h3><p>在本機啟動預覽伺服器，存檔後可快速查看網頁更新。</p></article>
+          <article class="card"><span class="card-mark">02</span><h3>Prettier</h3><p>統一 HTML、CSS、JavaScript 等檔案的排版，提升可讀性。</p></article>
+          <article class="card"><span class="card-mark">03</span><h3>GitHub Pull Requests</h3><p>在編輯器中查看 GitHub 專案、Pull Request 與協作討論。</p></article>
+        </div>
+        <div class="highlight" style="margin-top:18px"><strong>請核對：</strong>參考文件沒有列出實際安裝清單；以上是適合網頁課程的常見例子，請依自己課堂實際使用的擴充元件調整。</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="AI 工具比較" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">05 / AI TOOLS</span><h2>常見 AI 工具有什麼差別？</h2></div>
+          <p class="lead">依任務選工具，不把任何工具的回答直接當成正確答案。</p>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="card-mark">VS</span><h3>Copilot</h3><p>適合在 VS Code 中協助理解專案、撰寫與修改程式；可結合目前工作區脈絡。</p><div class="pill-row" style="margin-top:13px"><span class="pill">編輯器內協作</span><span class="pill">程式實作</span></div></article>
+          <article class="card"><span class="card-mark">CHAT</span><h3>ChatGPT</h3><p>適合對話式釐清需求、整理文字、解釋程式與逐步討論解法。</p><div class="pill-row" style="margin-top:13px"><span class="pill">腦力激盪</span><span class="pill">解說與草稿</span></div></article>
+          <article class="card"><span class="card-mark">NOTE</span><h3>Gemini / NotebookLM</h3><p>Gemini 可處理多種內容；NotebookLM 可依提供的來源整理重點並協助產生簡報。</p><div class="pill-row" style="margin-top:13px"><span class="pill">來源整理</span><span class="pill">簡報初稿</span></div></article>
+        </div>
+        <div class="highlight" style="margin-top:18px"><strong>共同限制：</strong>可能誤解需求、產生錯誤資料或程式；地址、價格、連結與功能都要回到來源和實際畫面查證。</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="提示詞製作網頁與規格" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">06 / PROMPT DESIGN</span><h2>如何用提示詞製作網頁和規格？</h2></div>
+          <p class="lead">提供足夠脈絡、具體要求和驗收方式，讓 AI 的輸出可檢查。</p>
+        </div>
+        <div class="split">
+          <div class="list-card"><h3>提示詞五個要素</h3><ul><li><b>角色／背景：</b>網站主題、目標使用者。</li><li><b>目標：</b>要新增或調整什麼。</li><li><b>細節：</b>內容、色彩、版面與互動。</li><li><b>限制：</b>保留既有功能、指定路徑及格式。</li><li><b>驗收：</b>預覽、測試結果與需回報的項目。</li></ul></div>
+          <div class="command"><span>提示詞範例</span><br>請依山產店網站規格，調整商品卡片：統一圖片比例、文字高度、價格和加入購物籃按鈕位置。保留現有商品與功能；完成後檢查手機版，並說明修改檔案及測試結果。</div>
+        </div>
+        <div class="highlight" style="margin-top:18px"><strong>實作技巧：</strong>先用文字規格描述預期，再提供畫面或錯誤現象；一次聚焦一個問題，完成後親自預覽驗收。</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="AI 依規格製作網頁流程" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">07 / WORKFLOW</span><h2>運用 AI 由規格製作網頁的流程為何？</h2></div>
+          <p class="lead">AI 負責加速產生與修改，人負責提供方向、核對事實和驗收。</p>
+        </div>
+        <div class="flow">
+          <div class="flow-item"><small>先定方向</small><b>整理需求</b><small>受眾、內容、功能</small></div>
+          <div class="flow-item"><small>描述清楚</small><b>建立規格</b><small>區塊、風格、資料</small></div>
+          <div class="flow-item"><small>產生初稿</small><b>請 AI 實作</b><small>HTML / CSS / JS</small></div>
+          <div class="flow-item"><small>找出差異</small><b>預覽測試</b><small>畫面、圖片、互動</small></div>
+          <div class="flow-item"><small>持續完善</small><b>修正與發布</b><small>回饋、提交、部署</small></div>
+        </div>
+        <div class="cards two" style="margin-top:20px">
+          <article class="card"><h3>有效回饋</h3><p>指出「哪個區塊、目前如何、希望變成什麼」，比只說「不好看」更容易得到可用修改。</p></article>
+          <article class="card"><h3>人工驗收</h3><p>檢查實際圖片、地址、地圖連結、購物籃總額、窄螢幕版面及發布狀態。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="網站大綱與規格" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">08 / SITE SPECIFICATION</span><h2>山產店網站大綱規格有哪些內容？</h2></div>
+          <p class="lead">從品牌故事到來店資訊，整理成一頁式導覽與可操作功能。</p>
+        </div>
+        <div class="split">
+          <div class="spec-tree">
+            <strong>山產店｜山林裡的好物</strong>
+            <ul>
+              <li>首頁主視覺與品牌主張</li>
+              <li>品牌故事／友善山林理念</li>
+              <li>商品展示與三種分類
+                <ul><li>山村風味</li><li>森林文創</li><li>友善環境</li></ul>
+              </li>
+              <li>來店地址、營業時間與地圖</li>
+              <li>頁尾品牌資訊</li>
+            </ul>
+          </div>
+          <div>
+            <div class="list-card"><h3>共通設計規格</h3><ul><li>森林綠、木質棕、米白為主色。</li><li>以清楚的導覽、卡片和留白呈現內容。</li><li>響應式調整，適用桌機與手機。</li></ul></div>
+            <div class="list-card warm" style="margin-top:14px"><h3>互動需求</h3><p>商品篩選、購物籃品項與金額試算、點擊地圖開啟 Google Maps。</p></div>
+          </div>
+        </div>
+        <div class="highlight" style="margin-top:16px"><strong>範圍說明：</strong>目前實作是單頁網站；若課程要求 3–5 個獨立網頁，仍需擴充為多頁版本。</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="網站實作畫面" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">09 / WEBSITE DEMO</span><h2>網站實作成果畫面</h2></div>
+          <p class="lead">以下嵌入實際網站預覽；可在預覽框中捲動，或開啟完整網站操作。</p>
+        </div>
+        <div class="site-shot">
+          <div class="browser-frame">
+            <div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-address">山產店｜山林裡的好物</span></div>
+            <iframe src="https://meronisk.github.io/daxueshan-shanchandian-site/" title="山產店網站首頁實際預覽" loading="eager"></iframe>
+          </div>
+          <div class="site-shot-note">
+            <div class="list-card">
+              <h3>畫面重點</h3>
+              <ul><li>品牌故事與友善山林理念</li><li>六項商品及分類篩選</li><li>購物籃金額試算</li><li>完整地址與 Google 地圖連結</li></ul>
+              <p><a href="https://meronisk.github.io/daxueshan-shanchandian-site/" target="_blank" rel="noopener noreferrer">開啟完整山產店網站 ↗</a></p>
+            </div>
+            <img src="https://meronisk.github.io/daxueshan-shanchandian-site/images/location-map.png" alt="山產店在園區中的地圖位置">
+            <p>地址：423 臺中市東勢區新盛里東關路 6 段 1368-1 號</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="學習心得" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">10 / REFLECTION</span><h2>本課程的學習心得及感想為何？</h2></div>
+          <p class="lead">從有想法到做出能操作的網站，關鍵是持續拆解、預覽與修正。</p>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="card-mark">學</span><h3>理解網頁結構</h3><p>更了解 HTML 組織內容、CSS 控制外觀、JavaScript 實作互動，三者需要彼此配合。</p></article>
+          <article class="card"><span class="card-mark">做</span><h3>學會拆解需求</h3><p>把模糊構想整理成品牌區塊、商品資料、按鈕行為和可驗收的條件。</p></article>
+          <article class="card"><span class="card-mark">改</span><h3>用證據持續改善</h3><p>預覽後發現地圖位置或圖片呈現不理想，就明確指出問題，再確認修正結果。</p></article>
+        </div>
+        <div class="quote" style="margin-top:20px">AI 可以加快製作，但「做得對不對」仍要由使用者檢查。<small>這是我在山產店網站製作中最重要的體會。</small></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="AI 製作網頁的優缺點" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">11 / AI PROS & CONS</span><h2>運用 AI 製作網頁有什麼優缺點？</h2></div>
+          <p class="lead">把 AI 當協作工具，而不是取代測試與判斷的自動答案。</p>
+        </div>
+        <div class="split">
+          <div class="list-card">
+            <h3>優點｜省時、容易開始</h3>
+            <ul><li>快速產生版面、程式初稿與文字方向。</li><li>能依回饋反覆調整，降低從零開始的門檻。</li><li>可以協助解釋程式，支援學習與除錯。</li></ul>
+          </div>
+          <div class="list-card warm">
+            <h3>限制｜需要查證與驗收</h3>
+            <ul><li>可能誤解細節、使用錯誤地址或連結。</li><li>程式可能看似完整，實際操作仍有問題。</li><li>需保護個資與素材權利，避免盲目採用生成內容。</li></ul>
+          </div>
+        </div>
+        <div class="highlight" style="margin-top:18px"><strong>專題案例：</strong>地圖曾導向不精確的位置；後來改用店家地標並核對 1368-1 號地址，才確認符合需求。</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="課程與作業建議" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">12 / SUGGESTIONS</span><h2>對課程、作業、考試及報告有何建議？</h2></div>
+          <p class="lead">讓學習步驟更清楚，也讓成果評量重視實作與理解。</p>
+        </div>
+        <div class="cards">
+          <article class="card"><span class="card-mark">課</span><h3>課程</h3><p>提供不同程度的操作示範，並示範如何辨認 AI 生成內容中的錯誤。</p></article>
+          <article class="card"><span class="card-mark">作</span><h3>作業</h3><p>分階段檢查規格、網頁、測試與發布，提早提供繳交範例及評分重點。</p></article>
+          <article class="card"><span class="card-mark">評</span><h3>考試與報告</h3><p>除成果外，也評量學生能否解釋程式、說明修改歷程與展示實際操作。</p></article>
+        </div>
+        <div class="quote" style="margin-top:20px">最有幫助的回饋，是讓我知道「問題在哪裡、如何驗證已經修好」。</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="參考資料" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">13 / REFERENCES</span><h2>參考資料與成果連結</h2></div>
+          <p class="lead">簡報內容依課程規範、專題網站及製作過程整理。</p>
+        </div>
+        <div class="split">
+          <div class="list-card references">
+            <h3>公開專題資料</h3>
+            <ul>
+              <li><a href="https://meronisk.github.io/daxueshan-shanchandian-site/">山產店網站實作預覽</a></li>
+              <li><a href="https://github.com/meronisk/daxueshan-shanchandian-site" target="_blank" rel="noopener noreferrer">網站公開儲存庫</a></li>
+            </ul>
+          </div>
+          <div class="list-card references">
+            <h3>資料來源與工具</h3>
+            <ul>
+              <li><a href="https://www.google.com/maps/place/%E5%A4%A7%E9%9B%AA%E5%B1%B1%E6%9E%97%E6%A5%AD%E7%9B%B4%E8%B2%A9%E6%89%80%E2%80%94%E5%B1%B1%E7%94%A2%E5%BA%97/" target="_blank" rel="noopener noreferrer">Google Maps 店家地標</a></li>
+              <li><a href="https://www.facebook.com/MountainProductsStore/?locale=zh_TW" target="_blank" rel="noopener noreferrer">山產店 Facebook 粉絲專頁</a></li>
+              <li>AI 協作工具：Copilot、Gemini Notebook（依實際使用情況補充）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="簡報控制">
+    <div class="control-group"><button class="nav-button" id="previous" type="button" aria-label="上一頁">← 上一頁</button></div>
+    <div class="progress-wrap">
+      <span class="counter" id="counter" aria-live="polite">01 / 14</span>
+      <div class="progress-track" role="progressbar" aria-label="簡報進度" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1"><div class="progress-fill" id="progress"></div></div>
+    </div>
+    <div class="control-group"><button class="nav-button" id="next" type="button" aria-label="下一頁">下一頁 →</button></div>
+  </nav>
+  <p class="key-hint">鍵盤快捷鍵：← / → 切換，Home / End 跳至首頁或最後一頁</p>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const previousButton = document.getElementById("previous");
+    const nextButton = document.getElementById("next");
+    const counter = document.getElementById("counter");
+    const progress = document.getElementById("progress");
+    const progressTrack = document.querySelector(".progress-track");
+    let activeSlide = 0;
+
+    function showSlide(index) {
+      activeSlide = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((slide, position) => {
+        const isActive = position === activeSlide;
+        slide.classList.toggle("is-active", isActive);
+        slide.setAttribute("aria-hidden", String(!isActive));
+      });
+
+      const current = activeSlide + 1;
+      counter.textContent = String(current).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+      progress.style.width = (current / slides.length * 100) + "%";
+      progressTrack.setAttribute("aria-valuenow", String(current));
+      previousButton.disabled = activeSlide === 0;
+      nextButton.disabled = activeSlide === slides.length - 1;
+      document.title = slides[activeSlide].dataset.title + "｜AI 輔助網頁製作簡報";
+    }
+
+    previousButton.addEventListener("click", () => showSlide(activeSlide - 1));
+    nextButton.addEventListener("click", () => showSlide(activeSlide + 1));
+    document.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowLeft") showSlide(activeSlide - 1);
+      if (event.key === "ArrowRight" || event.key === " ") {
+        event.preventDefault();
+        showSlide(activeSlide + 1);
+      }
+      if (event.key === "Home") showSlide(0);
+      if (event.key === "End") showSlide(slides.length - 1);
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>
