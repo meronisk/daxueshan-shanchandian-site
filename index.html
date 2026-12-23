@@ -457,6 +457,7 @@
       transition: 0.25s;
     }
     .map-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .map-hint { margin: 10px 0 0; color: var(--green); text-align: center; font-size: 14px; }
     .map-pin {
       position: absolute;
       left: 58%;
@@ -741,12 +742,15 @@
           <div class="info-row"><strong>營業時間</strong><span>週三至週日 10:00－17:00<br>週一、週二休館</span></div>
           <div class="info-row"><strong>店內選物</strong><span>友善農產｜在地伴手禮｜保育文創</span></div>
         </div>
-        <a class="map-card"
-           href="https://www.google.com/maps/place/%E5%A4%A7%E9%9B%AA%E5%B1%B1%E6%9E%97%E6%A5%AD%E7%9B%B4%E8%B2%A9%E6%89%80%E2%80%94%E5%B1%B1%E7%94%A2%E5%BA%97/@24.2435217,120.8372571,17z/data=!3m1!4b1!4m6!3m5!1s0x34691d294720b5ad:0xce3ed3655132dd81!8m2!3d24.2435217!4d120.8372571!16s%2Fg%2F11ryh14w6m"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="在 Google 地圖開啟山產店地址">
-        </a>
+        <div class="map-location">
+          <a class="map-card"
+             href="https://www.google.com/maps/place/%E5%A4%A7%E9%9B%AA%E5%B1%B1%E6%9E%97%E6%A5%AD%E7%9B%B4%E8%B2%A9%E6%89%80%E2%80%94%E5%B1%B1%E7%94%A2%E5%BA%97/@24.2435217,120.8372571,17z/data=!3m1!4b1!4m6!3m5!1s0x34691d294720b5ad:0xce3ed3655132dd81!8m2!3d24.2435217!4d120.8372571!16s%2Fg%2F11ryh14w6m"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="在 Google 地圖開啟山產店地址">
+          </a>
+          <p class="map-hint">點擊圖片跳轉google map</p>
+        </div>
       </div>
     </section>
   </main>
