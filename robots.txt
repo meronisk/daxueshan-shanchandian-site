@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meronisk.github.io/daxueshan-shanchandian-site/sitemap.xml

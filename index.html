@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="山產店｜東勢林業文化園區內的友善農產與山林文創選物。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://meronisk.github.io/daxueshan-shanchandian-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="山產店｜山林裡的好物">
+  <meta property="og:description" content="走進東勢林業文化園區，探索友善農產、在地伴手禮與山林生態文創。">
+  <meta property="og:url" content="https://meronisk.github.io/daxueshan-shanchandian-site/">
+  <meta property="og:image" content="https://meronisk.github.io/daxueshan-shanchandian-site/images/shop-story.png">
+  <title>山產店｜山林裡的好物</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "大雪山林業直販所－山產店",
+      "url": "https://meronisk.github.io/daxueshan-shanchandian-site/",
+      "image": "https://meronisk.github.io/daxueshan-shanchandian-site/images/shop-story.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "新盛里東關路6段1368-1號",
+        "addressLocality": "東勢區",
+        "addressRegion": "臺中市",
+        "postalCode": "423",
+        "addressCountry": "TW"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 24.2435217,
+        "longitude": 120.8372571
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "10:00",
+          "closes": "17:00"
+        }
+      ],
+      "hasMap": "https://www.google.com/maps/place/%E5%A4%A7%E9%9B%AA%E5%B1%B1%E6%9E%97%E6%A5%AD%E7%9B%B4%E8%B2%A9%E6%89%80%E2%80%94%E5%B1%B1%E7%94%A2%E5%BA%97/@24.2435217,120.8372571,17z/data=!3m1!4b1!4m6!3m5!1s0x34691d294720b5ad:0xce3ed3655132dd81!8m2!3d24.2435217!4d120.8372571!16s%2Fg%2F11ryh14w6m"
+    }
+  </script>
+  <style>
+    :root {
+      --cream: #f7f5f0;
+      --paper: #fffdf8;
+      --green: #2e4a3e;
+      --green-light: #718877;
+      --brown: #8c6239;
+      --brown-light: #a67b5b;
+      --cinnamon: #c86d51;
+      --ink: #26352e;
+      --line: #ddd4c5;
+      --shadow: 0 18px 45px rgba(46, 74, 62, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .topbar {
+      height: 8px;
+      background: linear-gradient(90deg, var(--green), var(--brown-light), var(--cinnamon));
+    }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(140, 98, 57, 0.12);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      height: 78px;
+      margin: auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--green);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50% 50% 46% 46%;
+      background: var(--green);
+      color: white;
+      font-size: 22px;
+      box-shadow: inset 0 -5px 12px rgba(0,0,0,0.12);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+    .nav-links a { position: relative; }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -7px;
+      height: 2px;
+      background: var(--cinnamon);
+      transition: 0.25s;
+    }
+    .nav-links a:hover::after { right: 0; }
+    .cart-button {
+      border: 0;
+      border-radius: 999px;
+      background: var(--brown);
+      color: white;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .cart-button:hover { background: var(--cinnamon); transform: translateY(-2px); }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(270deg, rgba(247,245,240,0.98) 0%, rgba(247,245,240,0.92) 38%, rgba(247,245,240,0.52) 72%, rgba(247,245,240,0.28) 100%),
+        url("images/shop-story.png") center 48% / cover no-repeat;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      right: -140px;
+      bottom: -240px;
+      border-radius: 48% 52% 60% 40%;
+      background: var(--green);
+      opacity: 0.07;
+      transform: rotate(-18deg);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      width: 100%;
+      margin: auto;
+      padding: 70px 24px 82px;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      text-align: left;
+      gap: 24px;
+    }
+    .hero-text { max-width: 640px; margin-left: auto; margin-right: 20px; }
+    .hero-text p { margin-left: 0; margin-right: 0; }
+    .hero-text .actions { justify-content: flex-start; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cinnamon);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      font-size: 13px;
+    }
+    .eyebrow::before { content: ""; width: 38px; height: 1px; background: currentColor; }
+    h1 {
+      margin: 18px 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--green);
+      font-size: clamp(44px, 5.8vw, 72px);
+      line-height: 1.04;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .hero-text p {
+      max-width: 540px;
+      margin: 0 0 28px;
+      font-size: 18px;
+      color: #546258;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 1px solid var(--brown);
+      border-radius: 999px;
+      background: var(--brown);
+      color: white;
+      font-weight: 700;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--cinnamon); border-color: var(--cinnamon); transform: translateY(-3px); }
+    .btn-outline { background: transparent; color: var(--green); border-color: var(--green); }
+    .btn-outline:hover { color: white; background: var(--green); border-color: var(--green); }
+
+    .hero-art {
+      min-height: 430px;
+      position: relative;
+    }
+    .sun {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: 20px;
+      top: 12px;
+      border-radius: 50%;
+      background: #dba277;
+      opacity: 0.2;
+    }
+    .jar {
+      position: absolute;
+      width: 210px;
+      height: 270px;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      border-radius: 44px 44px 58px 58px;
+      background: linear-gradient(135deg, #fbf0d7, #dec18d);
+      border: 12px solid #efe4c7;
+      box-shadow: var(--shadow), inset 18px 0 30px rgba(255,255,255,0.55);
+    }
+    .jar::before {
+      content: "";
+      position: absolute;
+      width: 112px;
+      height: 38px;
+      left: 38px;
+      top: -48px;
+      border-radius: 12px 12px 4px 4px;
+      background: var(--brown);
+    }
+    .jar-label {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      top: 74px;
+      height: 115px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 1px solid var(--brown-light);
+      background: rgba(247,245,240,0.82);
+      color: var(--green);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .leaf {
+      position: absolute;
+      width: 145px;
+      height: 75px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, #66816f, var(--green));
+    }
+    .leaf.one { right: 5px; bottom: 48px; transform: rotate(-18deg); }
+    .leaf.two { left: 10px; top: 72px; transform: scale(0.75) rotate(42deg); }
+
+    .section { max-width: 1180px; margin: auto; padding: 92px 24px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+    .section-heading h2 {
+      margin: 8px 0 0;
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 48px);
+      line-height: 1.15;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--green);
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+    .filter.active { background: var(--green); color: white; border-color: var(--green); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(140,98,57,0.12);
+      border-radius: 18px;
+      background: var(--paper);
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 470px;
+    }
+    .card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+    .card.hidden { display: none; }
+    .card-visual {
+      height: 210px;
+      flex: 0 0 210px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: linear-gradient(145deg, #ebe6d8, #f7f3e8);
+      font-size: 72px;
+    }
+    .card-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .card:nth-child(1) .card-visual img { object-position: 50% 58%; }
+    .card:nth-child(2) .card-visual img { object-position: 50% 48%; }
+    .card:nth-child(3) .card-visual img { object-position: 50% 50%; }
+    .card:nth-child(4) .card-visual img { object-position: 50% 58%; }
+    .card:nth-child(5) .card-visual img { object-position: 50% 50%; }
+    .card:nth-child(6) .card-visual img { object-position: 50% 50%; }
+    .card-body {
+      height: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-body p {
+      flex: 1;
+    }
+    .card:nth-child(2) .card-visual { background: linear-gradient(145deg, #dde6dc, #eef1e8); }
+    .card:nth-child(3) .card-visual { background: linear-gradient(145deg, #ecd8c8, #f7eee5); }
+    .card:nth-child(4) .card-visual { background: linear-gradient(145deg, #d9dfd4, #edf0e7); }
+    .card:nth-child(5) .card-visual { background: linear-gradient(145deg, #dde5d8, #edf1e8); }
+    .card:nth-child(6) .card-visual { background: linear-gradient(145deg, #d9dfd4, #edf0e7); }
+    .tag {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      border-radius: 999px;
+      background: var(--cinnamon);
+      color: white;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .card-body { padding: 18px; }
+    .card-body h3 { margin: 0 0 5px; color: var(--green); font-size: 18px; }
+    .card-body p { min-height: 48px; margin: 0 0 14px; color: #6b776f; font-size: 14px; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; }
+    .price { color: var(--cinnamon); font-size: 20px; font-weight: 800; }
+    .add {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font-size: 20px;
+      transition: 0.2s;
+    }
+    .add:hover { background: var(--cinnamon); transform: rotate(90deg); }
+
+    .story {
+      background: var(--green);
+      color: white;
+    }
+    .story-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding: 76px 24px;
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .story-art {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 50% 50% 20px 20px;
+      background:
+        linear-gradient(rgba(46,74,62,0.15), rgba(46,74,62,0.15)),
+        radial-gradient(circle at 50% 80%, #a67b5b 0 18%, transparent 18.5%),
+        linear-gradient(145deg, #78907e, #435e50);
+    }
+    .story-art span { font-size: 118px; filter: drop-shadow(0 18px 12px rgba(0,0,0,0.18)); }
+    .story-copy .eyebrow { color: #e8af91; }
+    .story-copy h2 {
+      margin: 12px 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 50px);
+      line-height: 1.2;
+    }
+    .story-copy p { max-width: 600px; color: #dce5de; }
+    .story-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .story-item {
+      padding: 16px;
+      border-left: 2px solid #d39a78;
+      background: rgba(255,255,255,0.06);
+    }
+    .story-item strong { display: block; font-size: 20px; }
+    .story-item small { color: #c9d5cd; }
+
+    .visit { padding: 82px 24px; background: #eee8dc; }
+    .visit-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 40px;
+    }
+    .visit-card, .map-card {
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 12px 35px rgba(46,74,62,0.08);
+    }
+    .visit-card { padding: 38px; }
+    .visit-card h2 { margin: 8px 0 24px; color: var(--green); font-size: 38px; }
+    .info-row { display: grid; grid-template-columns: 82px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .info-row strong { color: var(--brown); }
+    .map-card {
+      min-height: 390px;
+      overflow: hidden;
+      position: relative;
+      background: #dfe7d9 url("images/location-map.png") center / cover no-repeat;
+      display: block;
+      transition: 0.25s;
+    }
+    .map-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .map-pin {
+      position: absolute;
+      left: 58%;
+      top: 38%;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50% 50% 50% 8px;
+      background: var(--cinnamon);
+      color: white;
+      font-size: 24px;
+      transform: rotate(-45deg);
+      box-shadow: 0 10px 20px rgba(46,74,62,0.18);
+    }
+    .map-pin span { transform: rotate(45deg); }
+
+    footer {
+      background: #21372f;
+      color: #dce5df;
+      padding: 42px 24px;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-brand { color: white; font-weight: 800; letter-spacing: 0.12em; }
+    .footer-inner small { color: #aebcb4; }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 30;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: 0.25s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(38,53,46,0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+    }
+    .cart-backdrop.open { opacity: 1; pointer-events: auto; }
+    .cart-panel {
+      position: fixed;
+      z-index: 41;
+      top: 0;
+      right: 0;
+      width: min(420px, 92vw);
+      height: 100vh;
+      padding: 24px;
+      background: var(--paper);
+      box-shadow: -18px 0 45px rgba(46,74,62,0.16);
+      transform: translateX(100%);
+      transition: 0.28s;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-head h2 { margin: 0; color: var(--green); }
+    .cart-close {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--green);
+      cursor: pointer;
+      font-size: 20px;
+    }
+    .cart-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 0;
+    }
+    .cart-empty { padding: 32px 0; color: #718077; text-align: center; }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 12px;
+      align-items: start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item strong { color: var(--green); }
+    .cart-item small { color: #718077; }
+    .cart-item-side { text-align: right; }
+    .cart-remove {
+      border: 0;
+      background: transparent;
+      color: var(--cinnamon);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .cart-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--green);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links a { display: none; }
+      .hero-inner, .story-inner, .visit-inner { grid-template-columns: 1fr; }
+      .hero-inner { gap: 20px; }
+      .hero-art { min-height: 360px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .story-inner { gap: 38px; }
+    }
+    @media (max-width: 560px) {
+      .nav-inner { height: 68px; padding: 0 16px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .hero { min-height: auto; }
+      .hero-inner { padding: 56px 18px 48px; }
+      h1 { font-size: clamp(30px, 8.2vw, 44px); }
+      .hero-art { min-height: 320px; }
+      .sun { width: 280px; height: 280px; right: -20px; }
+      .jar { width: 180px; height: 230px; }
+      .leaf.one { width: 120px; right: -10px; }
+      .leaf.two { width: 120px; left: -12px; }
+      .section { padding: 68px 18px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .product-grid { grid-template-columns: 1fr; }
+      .story-inner { padding: 58px 18px; }
+      .story-list { grid-template-columns: 1fr; }
+      .visit { padding: 58px 18px; }
+      .visit-card { padding: 26px 20px; }
+      .info-row { grid-template-columns: 68px 1fr; }
+      .footer-inner { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <nav class="nav" aria-label="主要導覽">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="山產店首頁">
+        <span class="brand-mark">山</span>
+        <span>山產店</span>
+      </a>
+      <div class="nav-links">
+        <a href="#products">山村風味</a>
+        <a href="#story">友善山林</a>
+        <a href="#visit">來店找我們</a>
+        <button class="cart-button" type="button" aria-label="查看購物籃">購物籃 <span id="cartCount">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <span class="eyebrow">東勢林業文化園區</span>
+          <h1>山林裡的好物。</h1>
+          <p>嚴選友善環境的小農作物與保育文創，讓一份伴手禮，帶回山村的風土與自然的故事。</p>
+          <div class="actions">
+            <a class="btn" href="#products">選品來店帶走</a>
+            <a class="btn btn-outline" href="#story">認識友善山林</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-inner">
+        <div class="story-art" aria-label="森林新芽插畫"><span>🌿</span></div>
+        <div class="story-copy">
+          <span class="eyebrow">山產店的故事</span>
+          <h2>從伐木印象，走向永續共生。</h2>
+          <p>大雪山林業直販所「山產店」座落於東勢林業文化園區的舊貯木場辦公室，翻轉過去伐木時期的傳統印象，以永續共生的理念重新出發。</p>
+          <p>店內採用國產臺灣杉打造溫潤空間，嚴選友善環境的小農作物與臺灣山林生態文創，陪伴親子家庭與遊客讀懂產地與山林共生的故事。</p>
+          <div class="story-list">
+            <div class="story-item"><strong>友善環境</strong><small>無毒友善農作，守護淺山棲地，維持永續循環。</small></div>
+            <div class="story-item"><strong>在地小農</strong><small>串聯大雪山與山城部落，縮短產地到餐桌的距離。</small></div>
+            <div class="story-item"><strong>生態教育</strong><small>認識石虎、穿山甲、臺灣黑熊，在日常種下保育種子。</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">季節好物</span>
+          <h2>每一樣都有產地</h2>
+        </div>
+        <div class="filters" aria-label="商品分類">
+          <button class="filter active" type="button" data-filter="all">全部</button>
+          <button class="filter" type="button" data-filter="taste">山村風味</button>
+          <button class="filter" type="button" data-filter="nature">森林文創</button>
+          <button class="filter" type="button" data-filter="friendly">友善環境</button>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <article class="card" data-category="taste">
+          <div class="card-visual"><span class="tag">招牌</span><img src="images/cinnamon-roll.png" alt="手作肉桂捲"></div>
+          <div class="card-body">
+            <h3>手作肉桂捲</h3>
+            <p>香甜肉桂搭配柔軟麵體，森林散策後的暖心選擇。</p>
+            <div class="card-foot"><span class="price">$65</span><button class="add" type="button" aria-label="加入手作肉桂捲" data-name="手作肉桂捲" data-price="65">+</button></div>
+          </div>
+        </article>
+        <article class="card" data-category="taste">
+          <div class="card-visual"><span class="tag">山村風味</span><img src="images/cinnamon-tea.png" alt="臺灣土肉桂茶"></div>
+          <div class="card-body">
+            <h3>臺灣土肉桂茶</h3>
+            <p>來自苗栗山區土肉桂葉，溫潤甘香，熱泡後清香回甘。</p>
+            <div class="card-foot"><span class="price">$480</span><button class="add" type="button" aria-label="加入土肉桂茶" data-name="臺灣土肉桂茶" data-price="480">+</button></div>
+          </div>
+        </article>
+        <article class="card" data-category="taste">
+          <div class="card-visual"><span class="tag">果乾</span><img src="images/lemon-dried.png" alt="檸檬乾"></div>
+          <div class="card-body">
+            <h3>日曬檸檬乾</h3>
+            <p>酸甜清香的在地檸檬乾，泡茶或佐茶都適合。</p>
+            <div class="card-foot"><span class="price">$120</span><button class="add" type="button" aria-label="加入日曬檸檬乾" data-name="日曬檸檬乾" data-price="120">+</button></div>
+          </div>
+        </article>
+        <article class="card" data-category="nature">
+          <div class="card-visual"><span class="tag">保育文創</span><img src="images/forest-toys.png" alt="山林野生動物絨毛玩偶"></div>
+          <div class="card-body">
+            <h3>山林野生動物絨毛玩偶</h3>
+            <p>以石虎、穿山甲等臺灣山林動物為靈感，陪孩子認識在地生態。</p>
+            <div class="card-foot"><span class="price">$350</span><button class="add" type="button" aria-label="加入山林野生動物絨毛玩偶" data-name="山林野生動物絨毛玩偶" data-price="350">+</button></div>
+          </div>
+        </article>
+        <article class="card" data-category="friendly">
+          <div class="card-visual"><span class="tag">友善環境</span><img src="images/mosquito-spray.png" alt="小花蔓澤蘭防蚊液"></div>
+          <div class="card-body">
+            <h3>小花蔓澤蘭防蚊液</h3>
+            <p>以小花蔓澤蘭草本萃取製成的戶外防蚊噴液，保育環境、陪伴戶外活動。</p>
+            <div class="card-foot"><span class="price">$280</span><button class="add" type="button" aria-label="加入小花蔓澤蘭防蚊液" data-name="小花蔓澤蘭防蚊液" data-price="280">+</button></div>
+          </div>
+        </article>
+        <article class="card" data-category="nature">
+          <div class="card-visual"><span class="tag">森林文創</span><img src="images/cicada-puzzle.png" alt="蟬拼圖"></div>
+          <div class="card-body">
+            <h3>蟬拼圖</h3>
+            <p>以臺灣山林蟬為靈感設計的拼圖玩具，結合觀察與生態學習。</p>
+            <div class="card-foot"><span class="price">$200</span><button class="add" type="button" aria-label="加入蟬拼圖" data-name="蟬拼圖" data-price="200">+</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="visit-inner">
+        <div class="visit-card">
+          <span class="eyebrow">Welcome</span>
+          <h2>來東勢，停下來逛一逛</h2>
+          <div class="info-row"><strong>地址</strong><span>423臺中市東勢區新盛里東關路6段1368-1號<br>東勢林業文化園區內</span></div>
+          <div class="info-row"><strong>營業時間</strong><span>週三至週日 10:00－17:00<br>週一、週二休館</span></div>
+          <div class="info-row"><strong>店內選物</strong><span>友善農產｜在地伴手禮｜保育文創</span></div>
+        </div>
+        <a class="map-card"
+           href="https://www.google.com/maps/place/%E5%A4%A7%E9%9B%AA%E5%B1%B1%E6%9E%97%E6%A5%AD%E7%9B%B4%E8%B2%A9%E6%89%80%E2%80%94%E5%B1%B1%E7%94%A2%E5%BA%97/@24.2435217,120.8372571,17z/data=!3m1!4b1!4m6!3m5!1s0x34691d294720b5ad:0xce3ed3655132dd81!8m2!3d24.2435217!4d120.8372571!16s%2Fg%2F11ryh14w6m"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="在 Google 地圖開啟山產店地址">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-brand">山產店｜山林裡的好物</span>
+      <small>與自然共好，從一份在地選物開始。</small>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status">已加入購物籃</div>
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="購物籃" aria-hidden="true">
+    <div class="cart-head">
+      <h2>購物籃</h2>
+      <button class="cart-close" id="cartClose" type="button" aria-label="關閉購物籃">×</button>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="cart-total"><span>總金額</span><span id="cartTotal">$0</span></div>
+  </aside>
+
+  <script>
+    const filters = document.querySelectorAll(".filter");
+    const cards = document.querySelectorAll(".card");
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        filters.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        cards.forEach((card) => {
+          card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    const cart = new Map();
+    const count = document.getElementById("cartCount");
+    const toast = document.getElementById("toast");
+    const cartButton = document.querySelector(".cart-button");
+    const cartPanel = document.getElementById("cartPanel");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const cartClose = document.getElementById("cartClose");
+    const cartList = document.getElementById("cartList");
+    const cartTotal = document.getElementById("cartTotal");
+    let toastTimer;
+
+    function formatPrice(value) {
+      return "$" + value.toLocaleString("zh-TW");
+    }
+
+    function openCart() {
+      cartPanel.classList.add("open");
+      cartBackdrop.classList.add("open");
+      cartPanel.setAttribute("aria-hidden", "false");
+    }
+
+    function closeCart() {
+      cartPanel.classList.remove("open");
+      cartBackdrop.classList.remove("open");
+      cartPanel.setAttribute("aria-hidden", "true");
+    }
+
+    function renderCart() {
+      let itemCount = 0;
+      let total = 0;
+      cartList.innerHTML = "";
+
+      if (cart.size === 0) {
+        cartList.innerHTML = '<div class="cart-empty">購物籃目前是空的</div>';
+      } else {
+        cart.forEach((item, name) => {
+          itemCount += item.quantity;
+          total += item.price * item.quantity;
+          const row = document.createElement("div");
+          row.className = "cart-item";
+          row.innerHTML =
+            '<div><strong>' + name + '</strong><br><small>數量 ' + item.quantity + ' × ' + formatPrice(item.price) + '</small></div>' +
+            '<div class="cart-item-side"><strong>' + formatPrice(item.price * item.quantity) + '</strong><br>' +
+            '<button class="cart-remove" type="button" data-remove="' + name + '">移除</button></div>';
+          cartList.appendChild(row);
+        });
+      }
+
+      count.textContent = itemCount;
+      cartTotal.textContent = formatPrice(total);
+      cartList.querySelectorAll("[data-remove]").forEach((button) => {
+        button.addEventListener("click", () => {
+          cart.delete(button.dataset.remove);
+          renderCart();
+        });
+      });
+    }
+
+    document.querySelectorAll(".add").forEach((button) => {
+      button.addEventListener("click", () => {
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+        const item = cart.get(name);
+        if (item) item.quantity += 1;
+        else cart.set(name, { price, quantity: 1 });
+        renderCart();
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+      });
+    });
+
+    cartButton.addEventListener("click", openCart);
+    cartClose.addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", closeCart);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeCart();
+    });
+    renderCart();
+  </script>
+</body>
+</html>
