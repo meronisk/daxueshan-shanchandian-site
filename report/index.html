@@ -378,8 +378,26 @@
     .progress-wrap { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
     .counter { min-width: 58px; color: var(--forest); font-size: 12px; font-weight: 850; text-align: center; }
     .progress-track { height: 5px; overflow: hidden; border-radius: 99px; background: #e1ddd4; }
-    .progress-fill { width: 6.67%; height: 100%; border-radius: inherit; background: var(--cinnamon); transition: width 180ms ease; }
+    .progress-fill { width: 6.25%; height: 100%; border-radius: inherit; background: var(--cinnamon); transition: width 180ms ease; }
     .key-hint { color: var(--muted); font-size: 11px; text-align: center; }
+    .closing {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: clamp(24px, 5vw, 64px);
+    }
+    .closing-copy, .closing-qr { position: relative; z-index: 1; }
+    .closing-copy .lead { margin-top: 16px; font-size: 17px; line-height: 1.8; }
+    .closing-qr {
+      width: 270px;
+      padding: 18px;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(38, 63, 53, 0.12);
+      text-align: center;
+    }
+    .closing-qr a { display: block; }
+    .closing-qr img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+    .closing-qr p { margin: 12px 0 0; color: var(--forest); font-size: 13px; font-weight: 750; }
 
     @media (max-width: 900px) {
       .slide { min-height: 590px; height: auto; }
@@ -389,6 +407,7 @@
       .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .flow-item:not(:last-child)::after { display: none; }
       .browser-frame iframe { height: 330px; }
+      .closing-qr { width: 240px; }
     }
     @media (max-width: 620px) {
       .topbar { min-height: 58px; padding: 0 14px; gap: 8px; }
@@ -409,6 +428,8 @@
       .cover-meta { gap: 6px 10px; font-size: 10px; }
       .browser-frame iframe { height: 260px; }
       .site-shot-note img { max-height: 110px; }
+      .closing { grid-template-columns: 1fr; gap: 20px; }
+      .closing-qr { width: 200px; padding: 12px; justify-self: center; }
       .controls { width: calc(100% - 20px); grid-template-columns: auto 1fr auto; gap: 8px; }
       .control-group { gap: 5px; }
       .nav-button { padding: 8px 10px; font-size: 12px; }
@@ -481,6 +502,7 @@
           <button class="card toc-card" type="button" data-slide="7"><span class="card-mark">03</span><h3>VS Code 與 AI</h3><p>第 07–09 頁｜擴充元件、工具比較、提示詞</p></button>
           <button class="card toc-card" type="button" data-slide="10"><span class="card-mark">04</span><h3>網站製作與成果</h3><p>第 10–12 頁｜流程、規格、網站畫面</p></button>
           <button class="card toc-card" type="button" data-slide="13"><span class="card-mark">05</span><h3>心得與建議</h3><p>第 13–15 頁｜學習心得、AI 優缺點、課程建議</p></button>
+          <button class="card toc-card" type="button" data-slide="16"><span class="card-mark">06</span><h3>結語｜掃描網站 QR Code</h3><p>第 16 頁</p></button>
         </div>
       </div>
     </section>
@@ -732,13 +754,27 @@
       </div>
     </section>
 
+    <section class="slide closing" data-title="結語" aria-hidden="true">
+      <div class="closing-copy">
+        <span class="kicker">CLOSING / 結語</span>
+        <h2>我的報告到此為止</h2>
+        <p class="lead">謝謝老師與同學聆聽。以下是山產店網站的 QR Code，有興趣的話，歡迎掃描進去看看網頁。</p>
+      </div>
+      <div class="closing-qr">
+        <a href="https://meronisk.github.io/daxueshan-shanchandian-site/" target="_blank" rel="noopener noreferrer">
+          <img src="mountain-shop-website-qr.png" alt="掃描 QR Code 開啟山產店網站">
+        </a>
+        <p>掃描 QR Code，看看山產店網站</p>
+      </div>
+    </section>
+
   </main>
 
   <nav class="controls" aria-label="簡報控制">
     <div class="control-group"><button class="nav-button" id="previous" type="button" aria-label="上一頁">← 上一頁</button></div>
     <div class="progress-wrap">
-      <span class="counter" id="counter" aria-live="polite">01 / 15</span>
-      <div class="progress-track" role="progressbar" aria-label="簡報進度" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"><div class="progress-fill" id="progress"></div></div>
+      <span class="counter" id="counter" aria-live="polite">01 / 16</span>
+      <div class="progress-track" role="progressbar" aria-label="簡報進度" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1"><div class="progress-fill" id="progress"></div></div>
     </div>
     <div class="control-group"><button class="nav-button" id="next" type="button" aria-label="下一頁">下一頁 →</button></div>
   </nav>
