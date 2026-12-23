@@ -177,6 +177,14 @@
     .card p, .card li { margin-bottom: 0; color: var(--muted); font-size: 14px; }
     .card ul { margin: 10px 0 0; padding-left: 19px; }
     .card li + li { margin-top: 5px; }
+    .toc-card {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .toc-card:hover { border-color: var(--moss); transform: translateY(-2px); }
     .card-mark {
       width: 36px;
       height: 36px;
@@ -370,7 +378,7 @@
     .progress-wrap { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; }
     .counter { min-width: 58px; color: var(--forest); font-size: 12px; font-weight: 850; text-align: center; }
     .progress-track { height: 5px; overflow: hidden; border-radius: 99px; background: #e1ddd4; }
-    .progress-fill { width: 7.14%; height: 100%; border-radius: inherit; background: var(--cinnamon); transition: width 180ms ease; }
+    .progress-fill { width: 6.67%; height: 100%; border-radius: inherit; background: var(--cinnamon); transition: width 180ms ease; }
     .key-hint { color: var(--muted); font-size: 11px; text-align: center; }
 
     @media (max-width: 900px) {
@@ -459,6 +467,42 @@
         </div>
       </div>
       <div class="cover-image"><img src="https://meronisk.github.io/daxueshan-shanchandian-site/images/shop-story.png" alt="山產店店面與周邊環境"></div>
+    </section>
+
+    <section class="slide" data-title="簡報目錄" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">CONTENTS / 簡報導覽</span><h2>簡報目錄</h2></div>
+          <p class="lead">依序從專題故事、工具學習到網站成果與心得。</p>
+        </div>
+        <div class="cards">
+          <button class="card toc-card" type="button" data-slide="3"><span class="card-mark">01</span><h3>前言｜山產店的故事</h3><p>第 03 頁</p></button>
+          <button class="card toc-card" type="button" data-slide="4"><span class="card-mark">02</span><h3>GitHub</h3><p>第 04–06 頁｜功能、版本控制、Pages</p></button>
+          <button class="card toc-card" type="button" data-slide="7"><span class="card-mark">03</span><h3>VS Code 與 AI</h3><p>第 07–09 頁｜擴充元件、工具比較、提示詞</p></button>
+          <button class="card toc-card" type="button" data-slide="10"><span class="card-mark">04</span><h3>網站製作與成果</h3><p>第 10–12 頁｜流程、規格、網站畫面</p></button>
+          <button class="card toc-card" type="button" data-slide="13"><span class="card-mark">05</span><h3>心得與建議</h3><p>第 13–15 頁｜學習心得、AI 優缺點、課程建議</p></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="前言：山產店的故事" aria-hidden="true">
+      <div class="slide-content">
+        <div class="slide-heading">
+          <div><span class="kicker">FOREWORD / 山產店的故事</span><h2>從林業記憶，走向永續共好</h2></div>
+          <p class="lead">網站的起點，是想讓更多人看見山林與地方選物之間的連結。</p>
+        </div>
+        <div class="split">
+          <div class="quote">
+            大雪山林業直販所「山產店」位於東勢林業文化園區的舊貯木場辦公室。這個承載林業記憶的場域，如今以永續共生為方向，轉化為介紹友善農作、在地選物與山林保育的空間。
+            <small>店內以國產臺灣杉營造溫潤氛圍，也透過農產與生態文創，分享產地和森林的故事。</small>
+          </div>
+          <div class="list-card">
+            <h3>我為什麼製作這個網站</h3>
+            <p>我希望遊客在認識商品與來店資訊時，也能理解山產店重視的友善環境與永續理念。因此，我把品牌故事、商品分類、購物籃和地圖整理成容易瀏覽的網站。</p>
+            <p style="margin:12px 0 0;color:var(--muted);font-size:14px">接下來會分享我如何運用 AI 協助製作，並透過預覽、查證與測試逐步完成專題。</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="slide" data-title="GitHub 基本功能" aria-hidden="true">
@@ -679,41 +723,22 @@
           <article class="card"><span class="card-mark">評</span><h3>考試與報告</h3><p>除成果外，也評量學生能否解釋程式、說明修改歷程與展示實際操作。</p></article>
         </div>
         <div class="quote" style="margin-top:20px">最有幫助的回饋，是讓我知道「問題在哪裡、如何驗證已經修好」。</div>
+        <div class="highlight references" style="margin-top:14px">參考資料：
+          <a href="https://meronisk.github.io/daxueshan-shanchandian-site/">山產店網站</a> ·
+          <a href="https://github.com/meronisk/daxueshan-shanchandian-site" target="_blank" rel="noopener noreferrer">公開儲存庫</a> ·
+          <a href="https://www.facebook.com/MountainProductsStore/?locale=zh_TW" target="_blank" rel="noopener noreferrer">Facebook 粉絲專頁</a> ·
+          <a href="https://www.google.com/maps/place/%E5%A4%A7%E9%9B%AA%E5%B1%B1%E6%9E%97%E6%A5%AD%E7%9B%B4%E8%B2%A9%E6%89%80%E2%80%94%E5%B1%B1%E7%94%A2%E5%BA%97/" target="_blank" rel="noopener noreferrer">Google Maps</a>
+        </div>
       </div>
     </section>
 
-    <section class="slide" data-title="參考資料" aria-hidden="true">
-      <div class="slide-content">
-        <div class="slide-heading">
-          <div><span class="kicker">13 / REFERENCES</span><h2>參考資料與成果連結</h2></div>
-          <p class="lead">簡報內容依課程規範、專題網站及製作過程整理。</p>
-        </div>
-        <div class="split">
-          <div class="list-card references">
-            <h3>公開專題資料</h3>
-            <ul>
-              <li><a href="https://meronisk.github.io/daxueshan-shanchandian-site/">山產店網站實作預覽</a></li>
-              <li><a href="https://github.com/meronisk/daxueshan-shanchandian-site" target="_blank" rel="noopener noreferrer">網站公開儲存庫</a></li>
-            </ul>
-          </div>
-          <div class="list-card references">
-            <h3>資料來源與工具</h3>
-            <ul>
-              <li><a href="https://www.google.com/maps/place/%E5%A4%A7%E9%9B%AA%E5%B1%B1%E6%9E%97%E6%A5%AD%E7%9B%B4%E8%B2%A9%E6%89%80%E2%80%94%E5%B1%B1%E7%94%A2%E5%BA%97/" target="_blank" rel="noopener noreferrer">Google Maps 店家地標</a></li>
-              <li><a href="https://www.facebook.com/MountainProductsStore/?locale=zh_TW" target="_blank" rel="noopener noreferrer">山產店 Facebook 粉絲專頁</a></li>
-              <li>AI 協作工具：Copilot、Gemini Notebook（依實際使用情況補充）。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <nav class="controls" aria-label="簡報控制">
     <div class="control-group"><button class="nav-button" id="previous" type="button" aria-label="上一頁">← 上一頁</button></div>
     <div class="progress-wrap">
-      <span class="counter" id="counter" aria-live="polite">01 / 14</span>
-      <div class="progress-track" role="progressbar" aria-label="簡報進度" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1"><div class="progress-fill" id="progress"></div></div>
+      <span class="counter" id="counter" aria-live="polite">01 / 15</span>
+      <div class="progress-track" role="progressbar" aria-label="簡報進度" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1"><div class="progress-fill" id="progress"></div></div>
     </div>
     <div class="control-group"><button class="nav-button" id="next" type="button" aria-label="下一頁">下一頁 →</button></div>
   </nav>
@@ -747,6 +772,9 @@
 
     previousButton.addEventListener("click", () => showSlide(activeSlide - 1));
     nextButton.addEventListener("click", () => showSlide(activeSlide + 1));
+    document.querySelectorAll("[data-slide]").forEach((button) => {
+      button.addEventListener("click", () => showSlide(Number(button.dataset.slide) - 1));
+    });
     document.addEventListener("keydown", (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === "ArrowLeft") showSlide(activeSlide - 1);
